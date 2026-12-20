@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pennywell – Support</title>
+<style>
+  :root { color-scheme: light dark; --accent: #1a7f54; --bg: #fff; --fg: #1c1c1e; --card: #f2f2f7; --line: #d1d1d6; }
+  @media (prefers-color-scheme: dark) { :root { --accent: #4cd38a; --bg: #000; --fg: #f2f2f7; --card: #1c1c1e; --line: #3a3a3c; } }
+  * { box-sizing: border-box; }
+  body { font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 720px;
+         margin: 0 auto; padding: 32px 20px 64px; color: var(--fg); background: var(--bg); }
+  h1 { font-size: 32px; margin-bottom: 4px; }
+  h2 { font-size: 20px; margin-top: 32px; }
+  a { color: var(--accent); }
+  .muted { color: #8e8e93; }
+  .cta { display: inline-block; margin-top: 12px; padding: 14px 22px; border: 0; border-radius: 14px; font-size: 17px; font-weight: 600; line-height: 1;
+         font-family: inherit; color: #fff; background: var(--accent); cursor: pointer; }
+  @media (prefers-color-scheme: dark) { .cta { color: #000; } }
+  details { background: var(--card); border-radius: 12px; padding: 12px 16px; margin-bottom: 10px; }
+  summary { font-weight: 600; cursor: pointer; }
+
+  dialog { width: min(560px, calc(100vw - 24px)); max-height: calc(100vh - 24px); border: 0; border-radius: 20px; padding: 0;
+           color: var(--fg); background: var(--bg); box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+  dialog::backdrop { background: rgba(0,0,0,.45); backdrop-filter: blur(3px); }
+  .sheet { padding: 22px 22px 18px; }
+  .sheet header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .sheet h2 { margin: 0; }
+  .close { border: 0; background: var(--card); color: var(--fg); width: 32px; height: 32px; border-radius: 50%; font-size: 18px; cursor: pointer; }
+  label { display: block; font-weight: 600; font-size: 15px; margin: 14px 0 6px; }
+  .opt { font-weight: 400; color: #8e8e93; }
+  input[type=email], input[type=text], select, textarea {
+    width: 100%; padding: 12px; font: inherit; color: var(--fg); background: var(--card);
+    border: 1px solid var(--line); border-radius: 12px; }
+  textarea { min-height: 130px; resize: vertical; }
+  .drop { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 18px;
+          border: 2px dashed var(--line); border-radius: 12px; text-align: center; cursor: pointer; }
+  .drop.over { border-color: var(--accent); }
+  .drop input { display: none; }
+  .preview { display: none; position: relative; margin-top: 10px; }
+  .preview img { max-width: 100%; max-height: 260px; border-radius: 10px; display: block; }
+  .preview button { position: absolute; top: 6px; right: 6px; }
+  .error { color: #ff453a; font-size: 14px; min-height: 20px; margin-top: 8px; }
+  .actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 10px; }
+  .actions .cta { margin-top: 0; }
+  .ghost { padding: 14px 18px; border: 0; border-radius: 14px; font-size: 17px; font-weight: 600; line-height: 1; font-family: inherit;
+           background: var(--card); color: var(--fg); cursor: pointer; }
+  .cta[disabled] { opacity: .6; cursor: default; }
+  .hp { position: absolute; left: -9999px; }
+</style>
+</head>
+<body>
+<h1>Pennywell Support</h1>
+<p class="muted">We read every message.</p>
+
+<p>Found a bug or have a question? Send us a description and a screenshot if you have one. We usually reply within a
+few days.</p>
+<button class="cta" id="open">Report a problem</button>
+
+<h2>Common questions</h2>
+<details><summary>Where is my data stored?</summary>
+<p>On your device, and in your own iCloud account if you turn on iCloud sync. See the
+<a href="../">privacy policy</a>.</p></details>
+<details><summary>How do I restore my purchase?</summary>
+<p>Open the plans screen in Pennywell and tap “Restore purchases”. Use the same Apple Account you bought it with.</p></details>
+<details><summary>How do I cancel my subscription?</summary>
+<p>On your iPhone, open Settings › your name › Subscriptions › Pennywell. Apple handles all subscriptions.</p></details>
+<details><summary>My data isn’t syncing between devices</summary>
+<p>Make sure iCloud sync is on in Pennywell on each device, and that every device is signed in to the same Apple Account with iCloud Drive turned on.</p></details>
+
+<h2>Contact</h2>
+<p>You can also email us: <a href="mailto:mrtanvir1@icloud.com?subject=Pennywell%20support">mrtanvir1@icloud.com</a></p>
+
+<dialog id="dialog" aria-labelledby="dialog-title">
+  <form class="sheet" id="form" action="https://formsubmit.co/mrtanvir1@icloud.com" method="POST" enctype="multipart/form-data">
+    <header>
+      <h2 id="dialog-title">Report a problem</h2>
+      <button type="button" class="close" id="close" aria-label="Close">✕</button>
+    </header>
+
+    <input type="hidden" name="_subject" value="Pennywell support request">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_next" value="https://tanvir248.github.io/pennywell-privacy/support/thanks.html">
+    <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <label for="email">Your email</label>
+    <input type="email" id="email" name="email" required placeholder="So we can reply" autocomplete="email">
+
+    <label for="topic">Topic</label>
+    <select id="topic" name="topic">
+      <option>Bug / something isn’t working</option>
+      <option>Question</option>
+      <option>Purchase or subscription</option>
+      <option>Feature idea</option>
+      <option>Other</option>
+    </select>
+
+    <label for="description">What happened?</label>
+    <textarea id="description" name="description" required minlength="10"
+      placeholder="What did you do, what did you expect, and what happened instead?"></textarea>
+
+    <label for="device">Device and iOS version <span class="opt">(optional)</span></label>
+    <input type="text" id="device" name="device" placeholder="e.g. iPhone 17, iOS 27.2, Pennywell 1.0">
+
+    <label>Screenshot <span class="opt">(optional, image up to 5 MB)</span></label>
+    <label class="drop" id="drop" for="file">
+      <span>📷 Tap to choose a screenshot, or drop it here</span>
+      <input type="file" id="file" name="attachment" accept="image/*">
+    </label>
+    <div class="preview" id="preview">
+      <img id="previewImg" alt="Screenshot preview">
+      <button type="button" class="close" id="removeFile" aria-label="Remove screenshot">✕</button>
+    </div>
+
+    <div class="error" id="error" role="alert"></div>
+    <div class="actions">
+      <button type="button" class="ghost" id="cancel">Cancel</button>
+      <button type="submit" class="cta" id="send">Send</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+  const dialog = document.getElementById('dialog');
+  const form = document.getElementById('form');
+  const file = document.getElementById('file');
+  const drop = document.getElementById('drop');
+  const preview = document.getElementById('preview');
+  const previewImg = document.getElementById('previewImg');
+  const error = document.getElementById('error');
+  const MAX = 5 * 1024 * 1024;
+
+  document.getElementById('open').onclick = () => dialog.showModal();
+  document.getElementById('close').onclick = () => dialog.close();
+  document.getElementById('cancel').onclick = () => dialog.close();
+  dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+  if (location.hash === '#report') dialog.showModal();
+
+  function showFile() {
+    error.textContent = '';
+    const f = file.files[0];
+    if (!f) { preview.style.display = 'none'; drop.style.display = ''; return; }
+    if (!f.type.startsWith('image/')) { error.textContent = 'Please choose an image.'; clearFile(); return; }
+    if (f.size > MAX) { error.textContent = 'That image is larger than 5 MB. Please choose a smaller one.'; clearFile(); return; }
+    previewImg.src = URL.createObjectURL(f);
+    preview.style.display = 'block';
+    drop.style.display = 'none';
+  }
+  function clearFile() { file.value = ''; preview.style.display = 'none'; drop.style.display = ''; }
+
+  file.addEventListener('change', showFile);
+  document.getElementById('removeFile').onclick = clearFile;
+  ['dragenter', 'dragover'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add('over'); }));
+  ['dragleave', 'drop'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove('over'); }));
+  drop.addEventListener('drop', e => {
+    if (e.dataTransfer.files.length) { file.files = e.dataTransfer.files; showFile(); }
+  });
+
+  form.addEventListener('submit', () => {
+    const send = document.getElementById('send');
+    send.disabled = true;
+    send.textContent = 'Sending…';
+  });
+</script>
+</body>
+</html>
